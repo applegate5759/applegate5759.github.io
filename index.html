@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="author" content="Jesse Raines">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Applegate Industries — Independent Software &amp; Business Consulting</title>
-<meta name="description" content="Applegate Industries is the independent studio of Jesse Raines. Ravenflight Browser is privacy-first software for Android and Linux. Appleconsult is $100 business and financial consulting by email.">
+<title>Applegate Industries — Software, Business Consulting &amp; Property Management</title>
+<meta name="description" content="Applegate Industries is a conglomerate of Jesse Raines: Ravenflight Browser software for Android and Linux, Appleconsult $100 business consulting by email, and full-service Property Management.">
 <meta name="theme-color" content="#1a0a2e">
 <link rel="icon" href="assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Applegate Industries">
-<meta property="og:title" content="Applegate Industries — Independent Software &amp; Business Consulting">
-<meta property="og:description" content="Privacy-first software and straightforward business consulting from Jesse Raines. Ravenflight Browser, and Appleconsult at a $100 flat rate.">
+<meta property="og:title" content="Applegate Industries — Software, Business Consulting &amp; Property Management">
+<meta property="og:description" content="A conglomerate in three divisions: Ravenflight Browser software, Appleconsult business consulting at a $100 flat rate, and Property Management.">
 <meta property="og:image" content="assets/Applegate_Industries_Seal_Icon_Open_Gate.png">
 <style>
 
@@ -106,6 +106,7 @@ main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:28px 20px
 h1{font-size:clamp(2.1rem,6vw,3.2rem);margin:8px 0 6px;letter-spacing:.02em;color:#d9c8ff}
 .tag{font-size:clamp(1.05rem,2.5vw,1.2rem);color:#c3b4e8;margin:0 auto 18px;max-width:36rem}
 .tag+.tag{margin-top:-10px}
+.tag-conglomerate{font-size:clamp(1.25rem,3.2vw,1.6rem);font-weight:650;letter-spacing:.12em;text-transform:uppercase;color:#e7c4ff}
 .intro{max-width:40rem;margin:0 auto 22px;color:#d6cdef;font-size:1.02rem}
 .cta{margin:8px 0 6px}
 .cta-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 16px}
@@ -194,6 +195,42 @@ section{scroll-margin-top:16px}
 #ravenflight>.intro,#appleconsult>.intro{text-align:center}
 section .cta{margin-top:22px}
 
+/* Property Management division */
+#property-management>.intro{text-align:center}
+#property-management .subhead{margin-top:40px}
+.chip-label{text-align:center;margin:16px 0 8px;font-size:.82rem;font-weight:650;color:var(--accent2)}
+.chips{list-style:none;margin:0 auto;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.chips li{padding:6px 14px;border-radius:999px;border:1px solid var(--border);background:#3a1538aa;color:#e6dcff;font-size:.88rem}
+.steps{list-style:none;counter-reset:step;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+.steps li{counter-increment:step;position:relative;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px 16px 58px;font-size:.95rem;color:#d6cdef}
+.steps li::before{content:counter(step);position:absolute;left:16px;top:14px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:#fff;font-weight:700;box-shadow:0 4px 16px #7c4dff55}
+.steps strong{display:block;color:var(--accent2);margin-bottom:2px}
+.field select{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c0816;color:var(--text);font:inherit}
+.field select:focus{outline:2px solid var(--accent);outline-offset:2px}
+.pm-tool{max-width:44rem}
+.pm-calc{display:grid;grid-template-columns:1fr;gap:18px;margin-top:6px}
+@media (min-width:760px){.pm-calc{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:start}.pm-tool{max-width:none}}
+.pm-inputs{margin:0}
+.pm-results dl{margin:12px 0 0;display:grid;gap:8px}
+.pm-results dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 14px;border-radius:12px;border:1px solid var(--border);background:#0c0816}
+.pm-results dt{font-size:.88rem;color:var(--muted)}
+.pm-results dd{margin:0;text-align:right;font-weight:650;color:var(--text);font-variant-numeric:tabular-nums}
+.pm-results dd small{display:block;font-weight:400;font-size:.78rem;color:#8f83ad}
+.pm-results .pm-net{border-color:#9b6dff;background:linear-gradient(180deg,#3a1560cc,#1f0f3acc)}
+.pm-results .pm-net dt{color:var(--accent2);font-weight:650}
+.pm-results .pm-net dd{font-size:1.15rem;color:#fff}
+.pm-warn{margin:10px 0 0;font-size:.88rem;color:#ffb4a8}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.tab{border:1px solid var(--border);background:#0c0816;color:#d6cdef;font:inherit;font-size:.9rem;padding:9px 14px;border-radius:999px;cursor:pointer}
+.tab:hover{background:#3a1538cc;color:#fff}
+.tab[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:650}
+.tab:focus-visible{outline:2px solid var(--accent2);outline-offset:2px}
+.tabpanel{margin-top:10px}
+.tabpanel[hidden]{display:none}
+.pm-emergency{margin:8px 0 0;max-width:none}
+.pm-hub .form-actions .btn{text-align:center}
+@media (max-width:720px){.pm-hub .form-actions .btn{flex:1 1 100%}.tab{flex:1 1 100%;text-align:center}}
+
 </style>
 </head>
 <body>
@@ -226,7 +263,7 @@ section .cta{margin-top:22px}
 
 
 <header class="site-header">
-  <a class="brand" href="#home" aria-label="Applegate Industries — Independent Software &amp; Business Consulting">
+  <a class="brand" href="#home" aria-label="Applegate Industries — Conglomerate: Software, Business Consulting &amp; Property Management">
     <img src="assets/Applegate_Industries_Seal_Icon_Open_Gate.png" width="36" height="36" alt="">
     <span class="brand-name" aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span>
   </a>
@@ -234,20 +271,21 @@ section .cta{margin-top:22px}
     <a href="#home" aria-current="page">Home</a>
     <a href="#ravenflight">Ravenflight Browser</a>
     <a href="#appleconsult">Appleconsult</a>
+    <a href="#property-management">Property Management</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 <main>
   <section class="hero" id="home" aria-labelledby="title">
-    <img class="hero-seal" src="assets/seal-logo.png" width="880" height="1151" alt="Applegate Industries — Independent Software &amp; Business Consulting">
+    <img class="hero-seal" src="assets/seal-logo.png" width="880" height="1151" alt="Applegate Industries — Conglomerate">
     <h1 id="title">
       <span class="cipher" aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span>
       <span class="title-main">Applegate Industries</span>
-      <span class="visually-hidden"> — Independent Software &amp; Business Consulting</span>
+      <span class="visually-hidden"> — A Conglomerate: Software, Business Consulting &amp; Property Management</span>
     </h1>
-    <p class="tag">Independent Software &amp; Business Consulting</p>
-    <p class="tag">Privacy-first software, and straightforward business consulting by email.</p>
-    <p class="intro">Applegate Industries is the independent studio of Jesse Raines. Ravenflight Browser keeps browsing on the device. Appleconsult is a $100, plain-English review of your business numbers.</p>
+    <p class="tag tag-conglomerate">A Conglomerate</p>
+    <p class="tag">Three divisions: Software, Business Consulting, and Property Management.</p>
+    <p class="intro">Applegate Industries is the conglomerate of Jesse Raines. Ravenflight Browser keeps browsing on the device. Appleconsult is a $100, plain-English review of your business numbers. Property Management keeps rentals leased, maintained, and accounted for.</p>
     <div class="cta">
       <div class="cta-row">
         <div class="play-dl">
@@ -258,10 +296,14 @@ section .cta{margin-top:22px}
           <a class="btn" href="#appleconsult">Appleconsult ($100)</a>
           <p class="linux-offer">Business and financial consulting by email.</p>
         </div>
+        <div class="linux-dl">
+          <a class="btn" href="#property-management">Property Management</a>
+          <p class="linux-offer">Leasing, rent, maintenance, and owner reporting.</p>
+        </div>
       </div>
     </div>
     <a class="pq-note" href="#ravenflight"><strong>Ravenflight v1.1.23:</strong> on-device firewall, hybrid post-quantum TLS (X25519MLKEM768), and a built-in AI panel.</a>
-    <p class="meta-line">Ravenflight v1.1.23 &middot; Appleconsult ($100) &middot; <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a></p>
+    <p class="meta-line">Ravenflight v1.1.23 &middot; Appleconsult ($100) &middot; Property Management &middot; <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a></p>
   </section>
 
   <section id="ravenflight" aria-labelledby="ravenflight-heading">
@@ -399,12 +441,154 @@ section .cta{margin-top:22px}
     </form>
     <p class="disclaimer">Appleconsult provides independent hobbyist business and financial consulting, not licensed legal, CPA, or fiduciary investment advice.</p>
   </section>
+
+  <section id="property-management" aria-labelledby="pm-heading">
+    <h2 id="pm-heading">Property Management</h2>
+    <p class="intro">The third division of Applegate Industries. Full-service management for owners who want their rentals leased, maintained, and accounted for, and a clear point of contact for tenants.</p>
+    <div class="pq-note"><strong>One point of contact.</strong> Owners, tenants, and prospective tenants write to <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a>. The tools below only prepare an email. Nothing you type is stored or sent by this page.</div>
+    <p class="chip-label" id="pm-types-label">Property types</p>
+    <ul class="chips" aria-labelledby="pm-types-label">
+      <li>Single-Family</li><li>Multi-Family</li><li>Commercial</li><li>Mixed-Use</li><li>HOA</li>
+    </ul>
+
+    <h2 class="subhead">Services &amp; capabilities</h2>
+    <div class="grid">
+      <details class="card">
+        <summary>Tenant Placement &amp; Screening</summary>
+        <p>Vacancy marketing, showings, application intake, and lease execution.</p>
+        <p>One process from the first inquiry to a signed lease.</p>
+      </details>
+      <details class="card">
+        <summary>Rent Collection &amp; Owner Accounting</summary>
+        <p>Automated billing coordination, monthly owner statements, expense tracking, and delinquency follow-up.</p>
+        <p>Owners see what came in, what went out, and what is left.</p>
+      </details>
+      <details class="card">
+        <summary>24/7 Maintenance &amp; Vendor Dispatch</summary>
+        <p>Preventative maintenance, emergency response, vetted contractors, and work-order tracking.</p>
+        <p>Tenants submit a ticket below and every request is tracked to completion.</p>
+      </details>
+      <details class="card">
+        <summary>Lease Administration &amp; Compliance</summary>
+        <p>Renewals, notices, move-in and move-out walkthroughs, and local and state compliance.</p>
+        <p>Dates and paperwork are tracked so nothing lapses.</p>
+      </details>
+      <details class="card">
+        <summary>Routine Inspections &amp; Asset Preservation</summary>
+        <p>Scheduled inspections, photo reports, and capital improvement planning.</p>
+        <p>Small problems are caught before they become large repairs.</p>
+      </details>
+      <details class="card">
+        <summary>Vacancy Marketing &amp; Rapid Turnover</summary>
+        <p>Unit prep, pricing guidance, and fast turnaround between tenants.</p>
+        <p>Less time empty means more rent collected.</p>
+      </details>
+    </div>
+
+    <h2 class="subhead">How it works</h2>
+    <ol class="steps">
+      <li><strong>Request a proposal.</strong> Tell us about the property in the owner form below.</li>
+      <li><strong>Property review.</strong> We review the numbers, the condition, and the local rules.</li>
+      <li><strong>Agreement &amp; onboarding.</strong> Sign the management agreement and hand over keys, leases, and vendor details.</li>
+      <li><strong>Run &amp; report.</strong> Leasing, rent, maintenance, and a monthly owner statement.</li>
+    </ol>
+
+    <h2 class="subhead">Owner yield &amp; management estimator</h2>
+    <div class="card builder pm-tool" id="pm-estimator">
+      <h3>Estimate your net owner income</h3>
+      <p class="hint">Enter your own numbers. The percentages start as examples, not a quote. Calculated in your browser.</p>
+      <div class="pm-calc">
+        <form class="pm-inputs" id="pm-calc-form" autocomplete="off" novalidate>
+          <div class="field"><label for="pm-units">Number of units</label><input id="pm-units" type="number" inputmode="numeric" min="0" step="1" value="10"></div>
+          <div class="field"><label for="pm-rent">Average monthly rent per unit ($)</label><input id="pm-rent" type="number" inputmode="decimal" min="0" step="any" value="1500"></div>
+          <div class="field"><label for="pm-fee">Management fee (% of collected rent)</label><input id="pm-fee" type="number" inputmode="decimal" min="0" max="100" step="any" value="8"></div>
+          <div class="field"><label for="pm-reserve">Maintenance reserve (% of collected rent)</label><input id="pm-reserve" type="number" inputmode="decimal" min="0" max="100" step="any" value="5"></div>
+          <div class="field"><label for="pm-vacancy">Vacancy allowance (% of gross rent)</label><input id="pm-vacancy" type="number" inputmode="decimal" min="0" max="100" step="any" value="5"></div>
+        </form>
+        <div class="pm-results" role="group" aria-label="Estimate" aria-live="polite">
+          <dl>
+            <div><dt>Gross rent</dt><dd><span id="pm-gross-m">$0</span> / mo<small id="pm-gross-y">$0 / yr</small></dd></div>
+            <div><dt>Vacancy allowance</dt><dd><span id="pm-vac-m">$0</span> / mo<small id="pm-vac-y">$0 / yr</small></dd></div>
+            <div><dt>Management fee</dt><dd><span id="pm-fee-m">$0</span> / mo<small id="pm-fee-y">$0 / yr</small></dd></div>
+            <div><dt>Maintenance reserve</dt><dd><span id="pm-res-m">$0</span> / mo<small id="pm-res-y">$0 / yr</small></dd></div>
+            <div class="pm-net"><dt>Projected net owner income</dt><dd><span id="pm-net-m">$0</span> / mo<small id="pm-net-y">$0 / yr</small></dd></div>
+          </dl>
+          <p class="pm-warn" id="pm-warn" hidden></p>
+        </div>
+      </div>
+      <p class="disclaimer">Illustrative estimate only. It is not a quote, a guarantee of income, or tax advice, and it leaves out mortgage, taxes, insurance, and one-time costs. Actual fees are set in a signed management agreement.</p>
+    </div>
+
+    <h2 class="subhead">Owner &amp; tenant action hub</h2>
+    <div class="card builder pm-tool pm-hub" id="pm-hub">
+      <h3>Prepare a request</h3>
+      <p class="hint">Pick a request type, fill in what you know, and open a pre-filled email or copy it. Nothing is stored on this page. Do not include Social Security numbers, passwords, or card numbers.</p>
+      <div class="tabs" role="tablist" aria-label="Request type">
+        <button type="button" class="tab" role="tab" id="tab-owner" aria-controls="panel-owner" aria-selected="true">Owner: management proposal</button>
+        <button type="button" class="tab" role="tab" id="tab-tenant" aria-controls="panel-tenant" aria-selected="false" tabindex="-1">Tenant: maintenance ticket</button>
+        <button type="button" class="tab" role="tab" id="tab-prospect" aria-controls="panel-prospect" aria-selected="false" tabindex="-1">Prospective tenant inquiry</button>
+      </div>
+
+      <form class="tabpanel pm-form" id="panel-owner" role="tabpanel" aria-labelledby="tab-owner" autocomplete="off"
+            data-title="Property Management Proposal Request" data-subject-field="owner-name">
+        <div class="field"><label for="owner-name">Owner name</label><input id="owner-name" name="owner-name" data-label="Owner name" type="text" maxlength="120" placeholder="Your name or company"></div>
+        <div class="field"><label for="owner-address">Property city or address</label><input id="owner-address" name="owner-address" data-label="Property city / address" type="text" maxlength="200" placeholder="City, or street address"></div>
+        <div class="field"><label for="owner-type">Property type</label>
+          <select id="owner-type" name="owner-type" data-label="Property type"><option value="">Select a type</option><option>Single-Family</option><option>Multi-Family</option><option>Commercial</option><option>Mixed-Use</option><option>HOA</option></select></div>
+        <div class="field"><label for="owner-units">Number of units</label><input id="owner-units" name="owner-units" data-label="Unit count" type="number" inputmode="numeric" min="1" step="1" placeholder="1"></div>
+        <div class="field"><label for="owner-rent">Current occupancy and monthly rent</label><input id="owner-rent" name="owner-rent" data-label="Current occupancy / monthly rent" type="text" maxlength="200" placeholder="e.g. 8 of 10 occupied, about $1,400 per unit"></div>
+        <div class="field"><label for="owner-notes">Notes</label><textarea id="owner-notes" name="owner-notes" data-label="Notes" rows="3" maxlength="800" placeholder="Condition, current manager, what you want help with"></textarea></div>
+        <div class="form-actions"><a class="btn pm-open" href="mailto:applegate5759@gmail.com">Open Pre-Filled Email in Mail App</a><button class="btn pm-copy" type="button">Copy Formatted Request</button></div>
+        <p class="copy-status pm-status" role="status" aria-live="polite"></p>
+        <p class="length-note pm-length" hidden>This request is long for some mail apps. Use Copy Formatted Request and paste it into Gmail or Outlook if the draft is cut off.</p>
+        <p class="preview-label">Message preview</p>
+        <pre class="pm-preview"></pre>
+      </form>
+
+      <form class="tabpanel pm-form" id="panel-tenant" role="tabpanel" aria-labelledby="tab-tenant" autocomplete="off" hidden
+            data-title="Maintenance Ticket" data-subject-field="tenant-property" data-urgency-field="tenant-urgency">
+        <p class="pq-note pm-emergency"><strong>Danger to life?</strong> For fire, a gas smell, a medical emergency, or anything unsafe, call 911 first. Then submit the ticket.</p>
+        <div class="field"><label for="tenant-name">Tenant name</label><input id="tenant-name" name="tenant-name" data-label="Tenant name" type="text" maxlength="120" placeholder="Your name"></div>
+        <div class="field"><label for="tenant-property">Property and unit</label><input id="tenant-property" name="tenant-property" data-label="Property / unit" type="text" maxlength="200" placeholder="Street address and unit number"></div>
+        <div class="field"><label for="tenant-urgency">Urgency</label>
+          <select id="tenant-urgency" name="tenant-urgency" data-label="Urgency"><option>Routine</option><option>Urgent</option><option>Emergency</option></select></div>
+        <div class="field"><label for="tenant-category">Category</label>
+          <select id="tenant-category" name="tenant-category" data-label="Category"><option value="">Select a category</option><option>Plumbing</option><option>Electrical</option><option>HVAC</option><option>Appliance</option><option>Locks/Security</option><option>General</option></select></div>
+        <div class="field"><label for="tenant-issue">Issue description</label><textarea id="tenant-issue" name="tenant-issue" data-label="Issue description" rows="4" maxlength="1000" placeholder="What is happening, where, and since when"></textarea></div>
+        <div class="field"><label for="tenant-entry">Entry permission window</label><input id="tenant-entry" name="tenant-entry" data-label="Entry permission window" type="text" maxlength="200" placeholder="e.g. weekdays 9 AM to 4 PM, or call first"></div>
+        <div class="form-actions"><a class="btn pm-open" href="mailto:applegate5759@gmail.com">Open Pre-Filled Email in Mail App</a><button class="btn pm-copy" type="button">Copy Formatted Work Order</button></div>
+        <p class="copy-status pm-status" role="status" aria-live="polite"></p>
+        <p class="length-note pm-length" hidden>This request is long for some mail apps. Use Copy Formatted Work Order and paste it into Gmail or Outlook if the draft is cut off.</p>
+        <p class="preview-label">Message preview</p>
+        <pre class="pm-preview"></pre>
+      </form>
+
+      <form class="tabpanel pm-form" id="panel-prospect" role="tabpanel" aria-labelledby="tab-prospect" autocomplete="off" hidden
+            data-title="Leasing Inquiry" data-subject-field="prospect-name">
+        <div class="field"><label for="prospect-name">Name</label><input id="prospect-name" name="prospect-name" data-label="Name" type="text" maxlength="120" placeholder="Your name"></div>
+        <div class="field"><label for="prospect-size">Desired unit size</label>
+          <select id="prospect-size" name="prospect-size" data-label="Desired unit size"><option value="">Select a size</option><option>Studio</option><option>1 bedroom</option><option>2 bedrooms</option><option>3 bedrooms</option><option>4+ bedrooms</option></select></div>
+        <div class="field"><label for="prospect-budget">Monthly budget</label><input id="prospect-budget" name="prospect-budget" data-label="Monthly budget" type="text" maxlength="100" placeholder="e.g. up to $1,500"></div>
+        <div class="field"><label for="prospect-move">Target move-in date</label><input id="prospect-move" name="prospect-move" data-label="Target move-in date" type="date"></div>
+        <div class="field"><label for="prospect-pref">Contact preference</label>
+          <select id="prospect-pref" name="prospect-pref" data-label="Contact preference"><option>Email</option><option>Phone call</option><option>Text message</option></select></div>
+        <div class="field"><label for="prospect-contact">Phone or email to reach you</label><input id="prospect-contact" name="prospect-contact" data-label="Contact detail" type="text" maxlength="160" placeholder="Where we should reply"></div>
+        <div class="form-actions"><a class="btn pm-open" href="mailto:applegate5759@gmail.com">Open Pre-Filled Email in Mail App</a><button class="btn pm-copy" type="button">Copy Formatted Inquiry</button></div>
+        <p class="copy-status pm-status" role="status" aria-live="polite"></p>
+        <p class="length-note pm-length" hidden>This request is long for some mail apps. Use Copy Formatted Inquiry and paste it into Gmail or Outlook if the draft is cut off.</p>
+        <p class="preview-label">Message preview</p>
+        <pre class="pm-preview"></pre>
+      </form>
+    </div>
+    <p class="disclaimer">Property management services are provided under a written management agreement. Availability and local licensing requirements vary by location.</p>
+  </section>
 </main>
 <footer class="site-footer" id="contact">
-  <p>Independent software and business consulting by <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines).</p>
+  <p>A conglomerate of software, business consulting, and property management by <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines).</p>
   <p>&copy; 2027&ndash;2028 <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> &middot; Applegate Industries (Jesse Raines) &middot; <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a></p>
 </footer>
 <script src="js/main.js"></script>
+<script src="js/property.js"></script>
 
 </body>
 </html>

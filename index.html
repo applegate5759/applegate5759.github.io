@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="author" content="Jesse Raines">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Applegate Industries — Independent Software &amp; Business Consulting</title>
+<meta name="description" content="Applegate Industries is the independent studio of Jesse Raines. Ravenflight Browser is privacy-first software for Android and Linux. Appleconsult is $100 business and financial consulting by email.">
+<meta name="theme-color" content="#1a0a2e">
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Applegate Industries">
+<meta property="og:title" content="Applegate Industries — Independent Software &amp; Business Consulting">
+<meta property="og:description" content="Privacy-first software and straightforward business consulting from Jesse Raines. Ravenflight Browser, and Appleconsult at a $100 flat rate.">
+<meta property="og:image" content="assets/Applegate_Industries_Seal_Icon_Open_Gate.png">
+<style>
+
+:root{color-scheme:dark;--bg0:#2a0610;--bg1:#1a0a2e;--bg2:#3b1060;--bg3:#6b0010;--bg4:#8a0303;--card:#120a1ef2;--border:#4a2858;--text:#ece6ff;--muted:#c4a8c8;--accent:#9b6dff;--accent2:#d4a8ff;--link:#e0b8ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{margin:0;min-height:100vh;overflow-x:hidden;color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans","Noto Sans Symbols 2","Noto Sans Osage","Noto Sans Runic","Noto Sans NKo",sans-serif;line-height:1.6;
+background:linear-gradient(180deg,#8a0303 0%,#6b0010 18%,#4a0a28 42%,#2d0a3d 72%,#1a0a2e 100%) fixed}
+
+.stars{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden;background-image:
+radial-gradient(1px 1px at 12% 18%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 33% 9%,#fff6 50%,transparent 51%),
+radial-gradient(1.5px 1.5px at 58% 22%,#fff9 50%,transparent 51%),radial-gradient(1px 1px at 81% 12%,#fff7 50%,transparent 51%),
+radial-gradient(1px 1px at 91% 38%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 7% 46%,#fff6 50%,transparent 51%),
+radial-gradient(1px 1px at 44% 41%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 69% 55%,#fff5 50%,transparent 51%),
+radial-gradient(1px 1px at 22% 72%,#fff5 50%,transparent 51%),radial-gradient(1.5px 1.5px at 78% 68%,#fff6 50%,transparent 51%),
+radial-gradient(1px 1px at 15% 88%,#fff4 50%,transparent 51%),radial-gradient(1px 1px at 52% 82%,#fff5 50%,transparent 51%),
+radial-gradient(1px 1px at 5% 28%,#fffa 50%,transparent 51%),radial-gradient(1.5px 1.5px at 95% 62%,#fff6 50%,transparent 51%),
+radial-gradient(1px 1px at 40% 12%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 85% 78%,#fff5 50%,transparent 51%)}
+.sky{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.moon{position:absolute;top:3%;right:3%;width:min(168px,32vw);height:auto;opacity:.95;
+filter:drop-shadow(0 0 22px #f0e6ffdd) drop-shadow(0 0 56px #d4b8ffaa) drop-shadow(0 0 90px #9b6dff66)}
+.moon .moon-disk{fill:#f0e6ff}
+.ravens{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.raven{position:absolute;fill:#0c0614;filter:drop-shadow(0 0 2px #b388ffcc) drop-shadow(0 0 8px #7c4dff55);opacity:.88;will-change:transform;height:auto}
+/* scattered — random across the page, varied sizes, full drift */
+.r1{width:88px;top:526px;left:753px;transform:rotate(-4deg);animation:bob 3.4s ease-in-out infinite;opacity:.72}
+.r2{width:62px;top:84%;left:78%;animation:driftL 60s linear infinite,bob 2.9s ease-in-out infinite;animation-delay:-14s,-.5s;opacity:.55}
+.r3{width:76px;top:62%;left:84%;animation:driftR 46s linear infinite,bob 3.6s ease-in-out infinite;animation-delay:-22s,-1.2s;opacity:.7}
+.r4{width:50px;top:90%;left:40%;animation:driftL 68s linear infinite,bob 2.7s ease-in-out infinite;animation-delay:-9s,-.8s;opacity:.48}
+.r5{width:72px;top:8%;left:8%;animation:driftR 54s linear infinite,bob 3.2s ease-in-out infinite;animation-delay:-30s,-1.5s;opacity:.68}
+/* flock toward moon */
+.rf2{width:74px;top:44%;left:16%;transform:rotate(-8deg);animation:toMoon2 36s linear infinite,bob 3.3s ease-in-out infinite;animation-delay:-8s,-.4s;opacity:.78}
+.rf3{width:58px;top:30%;left:36%;transform:rotate(-12deg);animation:toMoon3 32s linear infinite,bob 2.8s ease-in-out infinite;animation-delay:-16s,-1s;opacity:.74}
+.rf4{width:46px;top:18%;left:52%;transform:rotate(-6deg);animation:toMoon4 28s linear infinite,bob 3.5s ease-in-out infinite;animation-delay:-6s,-.7s;opacity:.7}
+/* extra scatter to replace removed flock birds — keep the random density */
+.r6{width:54px;top:22%;left:72%;animation:driftL 58s linear infinite,bob 3.1s ease-in-out infinite;animation-delay:-18s,-.9s;opacity:.6}
+.r7{width:51px;top:calc(3% + 52px);right:calc(3% - 4px);left:auto;transform:rotate(-10deg);animation:bob 2.8s ease-in-out infinite;opacity:.75}
+/* parked small ravens at Jesse dots */
+.r8{width:42px;top:543px;left:472px;transform:rotate(3deg);animation:bob 3.1s ease-in-out infinite;animation-delay:-.6s;opacity:.62}
+.r9{width:34px;top:703px;left:23px;transform:rotate(-6deg);animation:bob 2.7s ease-in-out infinite;animation-delay:-1.3s;opacity:.55}
+@keyframes driftR{
+  0%{transform:translate3d(0,0,0) rotate(-4deg)}
+  25%{transform:translate3d(18vw,-6px,0) rotate(2deg)}
+  50%{transform:translate3d(40vw,8px,0) rotate(-3deg)}
+  75%{transform:translate3d(62vw,-4px,0) rotate(2deg)}
+  100%{transform:translate3d(105vw,4px,0) rotate(-2deg)}
+}
+@keyframes driftL{
+  0%{transform:translate3d(0,0,0) rotate(3deg)}
+  25%{transform:translate3d(-18vw,6px,0) rotate(-2deg)}
+  50%{transform:translate3d(-40vw,-8px,0) rotate(2deg)}
+  75%{transform:translate3d(-62vw,4px,0) rotate(-1deg)}
+  100%{transform:translate3d(-105vw,-4px,0) rotate(2deg)}
+}
+/* toward moon; scale never below ~0.78 so silhouette never blobs */
+@keyframes toMoon2{
+  0%{transform:translate3d(0,0,0) rotate(-8deg) scale(1)}
+  100%{transform:translate3d(42vw,-36vh,0) rotate(-8deg) scale(.78)}
+}
+@keyframes toMoon3{
+  0%{transform:translate3d(0,0,0) rotate(-12deg) scale(1)}
+  100%{transform:translate3d(30vw,-28vh,0) rotate(-12deg) scale(.8)}
+}
+@keyframes toMoon4{
+  0%{transform:translate3d(0,0,0) rotate(-6deg) scale(1)}
+  100%{transform:translate3d(20vw,-18vh,0) rotate(-6deg) scale(.82)}
+}
+@keyframes bob{
+  0%,100%{margin-top:0}
+  50%{margin-top:-4px}
+}
+@media (max-width:720px){
+  .r1{width:66px;top:352px;left:319px}.r2{width:46px}.r3{width:56px}.r4{width:38px}.r5{width:52px}
+  .r6{width:42px}.r7{width:38px;top:calc(4% + 33px);right:calc(2% - 5px)}.r8{width:32px;top:365px;left:32px}.r9{width:26px;top:524px;left:-1px}
+  .rf2{width:56px}.rf3{width:44px}.rf4{width:36px}
+  .moon{width:min(112px,30vw);top:4%;right:2%}
+}
+@media (prefers-reduced-motion:reduce){
+  .raven{animation:none!important}
+}
+.site-header{position:relative;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:960px;margin:0 auto;padding:14px 20px}
+.brand{display:inline-flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:650;letter-spacing:.02em}
+.brand img{width:36px;height:36px;border-radius:50%;border:1px solid #7c4dff88}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav a{color:#d6cdef;text-decoration:none;padding:8px 12px;border-radius:999px;font-size:.95rem}
+.nav a:hover,.nav a[aria-current="page"]{background:#3a1538cc;color:#fff}
+main{position:relative;z-index:1;max-width:960px;margin:0 auto;padding:28px 20px 40px}
+.hero{text-align:center;padding:12px 0 8px}
+.hero-banner{display:block;width:min(100%,720px);height:auto;margin:0 auto 22px;border-radius:16px;border:1px solid var(--border);box-shadow:0 12px 40px #0006}
+.logo-svg{display:block;margin:0 auto 8px}
+h1{font-size:clamp(2.1rem,6vw,3.2rem);margin:8px 0 6px;letter-spacing:.02em;color:#d9c8ff}
+.tag{font-size:clamp(1.05rem,2.5vw,1.2rem);color:#c3b4e8;margin:0 auto 18px;max-width:36rem}
+.tag+.tag{margin-top:-10px}
+.intro{max-width:40rem;margin:0 auto 22px;color:#d6cdef;font-size:1.02rem}
+.cta{margin:8px 0 6px}
+.cta-row{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:14px 16px}
+.linux-dl,.play-dl{display:flex;flex-direction:column;align-items:center;max-width:min(100%,22rem)}
+.btn{display:inline-block;padding:13px 26px;border-radius:999px;background:var(--accent);color:#fff;text-decoration:none;font-weight:650;box-shadow:0 6px 24px #7c4dff44}
+.btn:hover{background:#9670ff}
+.btn .linux-mark,.btn .play-mark{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;margin-right:.45em}
+.linux-links{margin:8px 0 0;font-size:.86rem;display:flex;flex-wrap:wrap;justify-content:center;row-gap:.15rem}
+.linux-links span:not(:last-child)::after{content:" · ";color:var(--text)}
+.linux-offer,.play-note{margin:6px 0 0;font-size:.86rem;color:var(--muted);line-height:1.45}
+.meta-line{font-size:.88rem;color:#8f83ad;margin:18px 0 0}
+.pq-note{display:block;max-width:36rem;margin:14px auto 0;padding:10px 16px;border-radius:14px;border:1px solid #9b3a55;background:linear-gradient(180deg,#4a1024ee,#241028ee);color:#f3e9ff;font-size:.9rem;line-height:1.45;text-decoration:none}
+.pq-note strong{color:#e7c4ff}
+.pq-note:hover{border-color:#d4a8ff;color:#fff}
+section{margin:42px 0}
+section>h2{font-size:1.35rem;color:var(--accent2);text-align:center;margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px}
+.card summary{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:1.02rem;font-weight:650;color:var(--accent2);cursor:pointer;list-style:none}
+.card summary::-webkit-details-marker{display:none}
+.card summary::marker{content:""}
+.card summary::after{content:"+";flex:none;color:#c4a8c8;font-weight:500}
+.card[open] summary::after{content:"\2212"}
+.card summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+.card p{margin:8px 0 0;font-size:.95rem;color:#d6cdef}
+.shots-wrap{margin:0 -20px;padding:0 20px}
+.shots{display:flex;gap:14px;overflow-x:auto;padding:8px 4px 18px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-color:#3b2a66 transparent}
+.shots::-webkit-scrollbar{height:8px}
+.shots::-webkit-scrollbar-thumb{background:#3b2a66;border-radius:999px}
+.shot{flex:0 0 auto;scroll-snap-align:start;width:min(220px,72vw)}
+.shot img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid var(--border);box-shadow:0 10px 28px #0007;background:#0b0814}
+.shot figcaption{font-size:.82rem;color:var(--muted);text-align:center;margin-top:8px}
+a{color:var(--link)}
+.dev-name{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans","Noto Sans Symbols 2","Noto Sans Osage","Noto Sans Runic","Noto Sans NKo",sans-serif}
+.site-footer{position:relative;z-index:1;text-align:center;font-size:.9rem;color:#8f83ad;padding:8px 20px 40px;max-width:720px;margin:0 auto}
+.site-footer p{margin:0 0 10px}
+@media (min-width:720px){
+  .shot{width:240px}
+}
+
+@font-face{font-family:"Ag Glyphs";src:url("assets/fonts/brand-latin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+0020,U+0049,U+00C5,U+039E,U+03A3,U+2141,U+2142}
+@font-face{font-family:"Ag Glyphs";src:url("assets/fonts/brand-osage.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+104B0}
+@font-face{font-family:"Ag Glyphs";src:url("assets/fonts/brand-math.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+1D475,U+1D4D3,U+1D513}
+@font-face{font-family:"Ag Glyphs";src:url("assets/fonts/brand-medefaidrin.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+16E48}
+@font-face{font-family:"Ag Glyphs";src:url("assets/fonts/brand-nko.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+07CE}
+@font-face{font-family:"Ag Glyphs";src:url("assets/fonts/brand-runic.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap;unicode-range:U+16B1}
+.site-header{flex-wrap:wrap}
+.brand{min-width:0}
+.brand img{object-fit:cover;background:#120a1e}
+.brand-name,.cipher,.dev-name{font-family:"Ag Glyphs",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,"Noto Sans","Noto Sans Symbols 2","Noto Sans Osage","Noto Sans Runic","Noto Sans NKo",sans-serif;font-weight:500;font-synthesis:none;direction:ltr;unicode-bidi:bidi-override}
+.brand-name{font-size:.78rem;line-height:1.25;max-width:12.5rem}
+.cipher{display:block;font-size:clamp(1.02rem,2.6vw,1.4rem);line-height:1.35;margin-bottom:4px;font-weight:500}
+.hero-seal{display:block;width:min(400px,84vw);height:auto;margin:0 auto 10px;filter:drop-shadow(0 0 26px #9b6dff55) drop-shadow(0 16px 34px #000a)}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button.btn{border:0;cursor:pointer;font:inherit}
+.pay-row{margin-top:4px}
+.pay-row .cta-row{gap:16px 36px;align-items:flex-start}
+.pay-row .play-dl,.pay-row .linux-dl{max-width:min(100%,20rem)}
+.pay-row .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;line-height:1.3;max-width:20rem}
+.pay-row .play-note,.pay-row .linux-offer{max-width:18rem}
+.builder{text-align:left;max-width:40rem;margin:18px auto 0}
+.builder h3{margin:0 0 8px;font-size:1.05rem;color:var(--accent2)}
+.builder .hint{margin:0 0 8px;color:#d6cdef;font-size:.95rem}
+.field{margin-top:12px}
+.field label{display:block;margin-bottom:4px;font-size:.82rem;font-weight:650;color:var(--accent2)}
+.field input,.field textarea{width:100%;padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:#0c0816;color:var(--text);font:inherit}
+.field textarea{min-height:4.4rem;resize:vertical}
+.field input:focus,.field textarea:focus{outline:2px solid var(--accent);outline-offset:2px}
+.field input::placeholder,.field textarea::placeholder{color:#8f83ad}
+.form-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.form-actions .btn{text-align:center}
+.copy-status,.length-note{margin:10px 0 0;font-size:.9rem;color:var(--accent2)}
+.copy-status:empty{display:none}
+.preview-label{margin:16px 0 6px;font-size:.82rem;font-weight:650;color:var(--accent2)}
+#email-preview{margin:0;max-height:14rem;overflow:auto;padding:12px;border-radius:12px;border:1px solid var(--border);background:#0c0816;color:#d6cdef;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
+.direct-mail{margin:12px 0 0}
+.disclaimer{max-width:40rem;margin:16px auto 0;text-align:center;color:#8f83ad;font-size:.9rem}
+.metric-grid{margin-top:4px}
+section{scroll-margin-top:16px}
+@media (max-width:720px){
+  .brand-name{max-width:9.5rem;font-size:.72rem}
+  .form-actions .btn{flex:1 1 100%}
+}
+
+#ravenflight>.intro,#appleconsult>.intro{text-align:center}
+section .cta{margin-top:22px}
+
+</style>
+</head>
+<body>
+<div class="stars" aria-hidden="true"></div>
+<div class="sky" aria-hidden="true">
+<svg class="moon" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <mask id="crescentMask">
+      <rect width="100" height="100" fill="#fff"/>
+      <circle cx="59" cy="44" r="34" fill="#000"/>
+    </mask>
+  </defs>
+  <circle class="moon-disk" cx="46" cy="54" r="40" mask="url(#crescentMask)"/>
+</svg>
+</div>
+<div class="ravens" aria-hidden="true">
+<svg class="raven r1" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 236 C 228 214, 190 186, 150 168 C 120 156, 92 150, 62 152 C 84 162, 100 170, 112 182 L 92 186 C 108 192, 122 200, 132 210 L 112 216 C 130 222, 146 230, 158 240 L 140 248 C 160 252, 180 258, 196 268 L 182 278 C 204 280, 222 284, 238 292 Z"/><path d="M256 236 C 284 214, 322 186, 362 168 C 392 156, 420 150, 450 152 C 428 162, 412 170, 400 182 L 420 186 C 404 192, 390 200, 380 210 L 400 216 C 382 222, 366 230, 354 240 L 372 248 C 352 252, 332 258, 316 268 L 330 278 C 308 280, 290 284, 274 292 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r2" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 240 C 230 224, 194 200, 158 184 C 128 172, 96 166, 64 170 C 86 180, 102 188, 114 200 L 94 204 C 110 210, 124 218, 134 228 L 114 234 C 132 240, 148 248, 160 258 L 142 266 C 162 270, 180 276, 196 286 L 182 296 C 204 298, 222 302, 238 310 Z"/><path d="M256 240 C 282 224, 318 200, 354 184 C 384 172, 416 166, 448 170 C 426 180, 410 188, 398 200 L 418 204 C 402 210, 388 218, 378 228 L 398 234 C 380 240, 364 248, 352 258 L 370 266 C 350 270, 332 276, 316 286 L 330 296 C 308 298, 290 302, 274 310 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r3" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 236 C 228 214, 190 186, 150 168 C 120 156, 92 150, 62 152 C 84 162, 100 170, 112 182 L 92 186 C 108 192, 122 200, 132 210 L 112 216 C 130 222, 146 230, 158 240 L 140 248 C 160 252, 180 258, 196 268 L 182 278 C 204 280, 222 284, 238 292 Z"/><path d="M256 236 C 284 214, 322 186, 362 168 C 392 156, 420 150, 450 152 C 428 162, 412 170, 400 182 L 420 186 C 404 192, 390 200, 380 210 L 400 216 C 382 222, 366 230, 354 240 L 372 248 C 352 252, 332 258, 316 268 L 330 278 C 308 280, 290 284, 274 292 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r4" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 240 C 230 224, 194 200, 158 184 C 128 172, 96 166, 64 170 C 86 180, 102 188, 114 200 L 94 204 C 110 210, 124 218, 134 228 L 114 234 C 132 240, 148 248, 160 258 L 142 266 C 162 270, 180 276, 196 286 L 182 296 C 204 298, 222 302, 238 310 Z"/><path d="M256 240 C 282 224, 318 200, 354 184 C 384 172, 416 166, 448 170 C 426 180, 410 188, 398 200 L 418 204 C 402 210, 388 218, 378 228 L 398 234 C 380 240, 364 248, 352 258 L 370 266 C 350 270, 332 276, 316 286 L 330 296 C 308 298, 290 302, 274 310 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r5" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 236 C 228 214, 190 186, 150 168 C 120 156, 92 150, 62 152 C 84 162, 100 170, 112 182 L 92 186 C 108 192, 122 200, 132 210 L 112 216 C 130 222, 146 230, 158 240 L 140 248 C 160 252, 180 258, 196 268 L 182 278 C 204 280, 222 284, 238 292 Z"/><path d="M256 236 C 284 214, 322 186, 362 168 C 392 156, 420 150, 450 152 C 428 162, 412 170, 400 182 L 420 186 C 404 192, 390 200, 380 210 L 400 216 C 382 222, 366 230, 354 240 L 372 248 C 352 252, 332 258, 316 268 L 330 278 C 308 280, 290 284, 274 292 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r6" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 240 C 230 224, 194 200, 158 184 C 128 172, 96 166, 64 170 C 86 180, 102 188, 114 200 L 94 204 C 110 210, 124 218, 134 228 L 114 234 C 132 240, 148 248, 160 258 L 142 266 C 162 270, 180 276, 196 286 L 182 296 C 204 298, 222 302, 238 310 Z"/><path d="M256 240 C 282 224, 318 200, 354 184 C 384 172, 416 166, 448 170 C 426 180, 410 188, 398 200 L 418 204 C 402 210, 388 218, 378 228 L 398 234 C 380 240, 364 248, 352 258 L 370 266 C 350 270, 332 276, 316 286 L 330 296 C 308 298, 290 302, 274 310 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r7" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 236 C 228 214, 190 186, 150 168 C 120 156, 92 150, 62 152 C 84 162, 100 170, 112 182 L 92 186 C 108 192, 122 200, 132 210 L 112 216 C 130 222, 146 230, 158 240 L 140 248 C 160 252, 180 258, 196 268 L 182 278 C 204 280, 222 284, 238 292 Z"/><path d="M256 236 C 284 214, 322 186, 362 168 C 392 156, 420 150, 450 152 C 428 162, 412 170, 400 182 L 420 186 C 404 192, 390 200, 380 210 L 400 216 C 382 222, 366 230, 354 240 L 372 248 C 352 252, 332 258, 316 268 L 330 278 C 308 280, 290 284, 274 292 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven rf2" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 240 C 230 224, 194 200, 158 184 C 128 172, 96 166, 64 170 C 86 180, 102 188, 114 200 L 94 204 C 110 210, 124 218, 134 228 L 114 234 C 132 240, 148 248, 160 258 L 142 266 C 162 270, 180 276, 196 286 L 182 296 C 204 298, 222 302, 238 310 Z"/><path d="M256 240 C 282 224, 318 200, 354 184 C 384 172, 416 166, 448 170 C 426 180, 410 188, 398 200 L 418 204 C 402 210, 388 218, 378 228 L 398 234 C 380 240, 364 248, 352 258 L 370 266 C 350 270, 332 276, 316 286 L 330 296 C 308 298, 290 302, 274 310 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven rf3" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 236 C 228 214, 190 186, 150 168 C 120 156, 92 150, 62 152 C 84 162, 100 170, 112 182 L 92 186 C 108 192, 122 200, 132 210 L 112 216 C 130 222, 146 230, 158 240 L 140 248 C 160 252, 180 258, 196 268 L 182 278 C 204 280, 222 284, 238 292 Z"/><path d="M256 236 C 284 214, 322 186, 362 168 C 392 156, 420 150, 450 152 C 428 162, 412 170, 400 182 L 420 186 C 404 192, 390 200, 380 210 L 400 216 C 382 222, 366 230, 354 240 L 372 248 C 352 252, 332 258, 316 268 L 330 278 C 308 280, 290 284, 274 292 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven rf4" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 240 C 230 224, 194 200, 158 184 C 128 172, 96 166, 64 170 C 86 180, 102 188, 114 200 L 94 204 C 110 210, 124 218, 134 228 L 114 234 C 132 240, 148 248, 160 258 L 142 266 C 162 270, 180 276, 196 286 L 182 296 C 204 298, 222 302, 238 310 Z"/><path d="M256 240 C 282 224, 318 200, 354 184 C 384 172, 416 166, 448 170 C 426 180, 410 188, 398 200 L 418 204 C 402 210, 388 218, 378 228 L 398 234 C 380 240, 364 248, 352 258 L 370 266 C 350 270, 332 276, 316 286 L 330 296 C 308 298, 290 302, 274 310 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r8" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 236 C 228 214, 190 186, 150 168 C 120 156, 92 150, 62 152 C 84 162, 100 170, 112 182 L 92 186 C 108 192, 122 200, 132 210 L 112 216 C 130 222, 146 230, 158 240 L 140 248 C 160 252, 180 258, 196 268 L 182 278 C 204 280, 222 284, 238 292 Z"/><path d="M256 236 C 284 214, 322 186, 362 168 C 392 156, 420 150, 450 152 C 428 162, 412 170, 400 182 L 420 186 C 404 192, 390 200, 380 210 L 400 216 C 382 222, 366 230, 354 240 L 372 248 C 352 252, 332 258, 316 268 L 330 278 C 308 280, 290 284, 274 292 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+<svg class="raven r9" viewBox="50 170 412 240" xmlns="http://www.w3.org/2000/svg"><path d="M256 240 C 230 224, 194 200, 158 184 C 128 172, 96 166, 64 170 C 86 180, 102 188, 114 200 L 94 204 C 110 210, 124 218, 134 228 L 114 234 C 132 240, 148 248, 160 258 L 142 266 C 162 270, 180 276, 196 286 L 182 296 C 204 298, 222 302, 238 310 Z"/><path d="M256 240 C 282 224, 318 200, 354 184 C 384 172, 416 166, 448 170 C 426 180, 410 188, 398 200 L 418 204 C 402 210, 388 218, 378 228 L 398 234 C 380 240, 364 248, 352 258 L 370 266 C 350 270, 332 276, 316 286 L 330 296 C 308 298, 290 302, 274 310 Z"/><path d="M256 214 C 276 214, 284 236, 280 262 C 278 290, 272 318, 268 336 L 292 380 L 268 370 L 256 392 L 244 370 L 220 380 L 244 336 C 240 318, 234 290, 232 262 C 228 236, 236 214, 256 214 Z"/><path d="M246 214 C 246 196, 266 196, 266 214 L 256 236 Z"/><path d="M250 200 L 256 180 L 262 200 Z"/></svg>
+</div>
+
+
+<header class="site-header">
+  <a class="brand" href="#home" aria-label="Applegate Industries — Independent Software &amp; Business Consulting">
+    <img src="assets/Applegate_Industries_Seal_Icon_Open_Gate.png" width="36" height="36" alt="">
+    <span class="brand-name" aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span>
+  </a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#home" aria-current="page">Home</a>
+    <a href="#ravenflight">Ravenflight Browser</a>
+    <a href="#appleconsult">Appleconsult</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
+<main>
+  <section class="hero" id="home" aria-labelledby="title">
+    <img class="hero-seal" src="assets/seal-logo.png" width="880" height="1151" alt="Applegate Industries — Independent Software &amp; Business Consulting">
+    <h1 id="title">
+      <span class="cipher" aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span>
+      <span class="title-main">Applegate Industries</span>
+      <span class="visually-hidden"> — Independent Software &amp; Business Consulting</span>
+    </h1>
+    <p class="tag">Independent Software &amp; Business Consulting</p>
+    <p class="tag">Privacy-first software, and straightforward business consulting by email.</p>
+    <p class="intro">Applegate Industries is the independent studio of Jesse Raines. Ravenflight Browser keeps browsing on the device. Appleconsult is a $100, plain-English review of your business numbers.</p>
+    <div class="cta">
+      <div class="cta-row">
+        <div class="play-dl">
+          <a class="btn" href="#ravenflight">Ravenflight Browser</a>
+          <p class="play-note">Flagship software for Android and Linux, v1.1.23.</p>
+        </div>
+        <div class="linux-dl">
+          <a class="btn" href="#appleconsult">Appleconsult ($100)</a>
+          <p class="linux-offer">Business and financial consulting by email.</p>
+        </div>
+      </div>
+    </div>
+    <a class="pq-note" href="#ravenflight"><strong>Ravenflight v1.1.23:</strong> on-device firewall, hybrid post-quantum TLS (X25519MLKEM768), and a built-in AI panel.</a>
+    <p class="meta-line">Ravenflight v1.1.23 &middot; Appleconsult ($100) &middot; <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a></p>
+  </section>
+
+  <section id="ravenflight" aria-labelledby="ravenflight-heading">
+    <h2 id="ravenflight-heading">Ravenflight Browser</h2>
+    <p class="intro">Ravenflight Browser is Applegate Industries&rsquo; flagship software for Android and Linux. Version 1.1.23 keeps history on the device.</p>
+    <div class="grid">
+      <details class="card">
+        <summary>Dual-layer firewall &amp; tracker blocking</summary>
+        <p>Android and Linux. Local rules, a /dev/null tracker sink, and DNT/GPC headers.</p>
+        <p>It works alongside VPNs such as Proton VPN and does not take the VPN slot. Flagged trackers are sunk on the device.</p>
+      </details>
+      <details class="card">
+        <summary>Hybrid post-quantum TLS</summary>
+        <p>X25519MLKEM768 by default.</p>
+        <p>The handshake is hybrid post-quantum TLS, on for the connection without a setting to hunt down.</p>
+      </details>
+      <details class="card">
+        <summary>Built-in AI panel</summary>
+        <p>Gemini by default, Grok optional. Sign in with your own account. No API key is required.</p>
+        <p>The panel opens inside the browser. Your account stays yours.</p>
+      </details>
+      <details class="card">
+        <summary>Local-first privacy</summary>
+        <p>History, tabs, and bookmarks stay on the device. Logs auto-clear after 2 hours.</p>
+        <p>Nothing in that local record is shipped off the device for a profile.</p>
+      </details>
+    </div>
+    <div class="cta">
+      <div class="cta-row">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.ravenflight.browser" target="_blank" rel="noopener">Get it on Google Play</a>
+        <a class="btn" href="https://applegate5759.github.io/Ravenflight-" target="_blank" rel="noopener">Ravenflight Website</a>
+        <a class="btn" href="https://github.com/applegate5759/Ravenflight-/releases" target="_blank" rel="noopener">Linux Releases</a>
+        <a class="btn" href="https://applegate5759.github.io/Ravenflight-/privacy.html" target="_blank" rel="noopener">Privacy Policy</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="appleconsult" aria-labelledby="consult-heading">
+    <h2 id="consult-heading">Appleconsult — $100 Business &amp; Financial Advice via Email</h2>
+    <p class="intro">Independent, hobbyist business and financial consulting by Jesse Raines. Send your key business metrics by email and receive a tailored, plain-English financial and business review based on your numbers.</p>
+    <div class="pq-note"><strong>Two steps.</strong> Email your metrics to <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a>, then pay $100 with Stripe or on Cash App ($Applegate5759).</div>
+    <div class="cta pay-row">
+      <div class="cta-row">
+        <div class="play-dl">
+          <a id="pay-stripe" class="btn" href="https://buy.stripe.com/9B68wI4IidI77fuclR1Fe00" target="_blank" rel="noopener">Pay $100 with Stripe</a>
+          <p class="play-note">Card, Apple Pay, Google Pay, and more. Opens Stripe in a new tab. This page does not collect card numbers.</p>
+        </div>
+        <div class="linux-dl">
+          <a id="pay-cash-app" class="btn" href="https://cash.app/$Applegate5759/100" target="_blank" rel="noopener">Pay $100 on Cash App ($Applegate5759)</a>
+          <p class="linux-offer">Cashtag $Applegate5759. Opens Cash App in a new tab.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="subhead">What to include in your email</h2>
+    <div class="grid metric-grid">
+      <details class="card">
+        <summary>Name &amp; business name</summary>
+        <p>Your name, and the business the numbers belong to.</p>
+      </details>
+      <details class="card">
+        <summary>Corporation revenues</summary>
+        <p>Annual or quarterly revenue, by year or product line.</p>
+      </details>
+      <details class="card">
+        <summary>Profit margins on products</summary>
+        <p>Margin by product, in percent or dollars.</p>
+      </details>
+      <details class="card">
+        <summary>Business license status</summary>
+        <p>Active, pending, expired, or none.</p>
+      </details>
+      <details class="card">
+        <summary>Tax information</summary>
+        <p>Entity type, filing status, and notable obligations. Do not include government ID numbers.</p>
+      </details>
+      <details class="card">
+        <summary>Any &amp; all lawsuits pending and past</summary>
+        <p>Pending and past matters, or none.</p>
+      </details>
+      <details class="card">
+        <summary>Advertising revenue</summary>
+        <p>Annual ad revenue, or none.</p>
+      </details>
+      <details class="card">
+        <summary>Overhead</summary>
+        <p>Rent, payroll, software, and other recurring costs.</p>
+      </details>
+    </div>
+
+    <form id="consult-form" class="card builder" autocomplete="off">
+      <h3>Prepare the email</h3>
+      <p class="hint">Optional. Nothing you type is stored or sent by this page. It only opens your mail app, or copies a template. Leave out payment details, passwords, and government ID numbers.</p>
+      <div class="field">
+        <label for="client-name">Name &amp; business name</label>
+        <input id="client-name" name="client-name" type="text" maxlength="180" autocomplete="off" placeholder="Your name, and the business name">
+      </div>
+      <div class="field">
+        <label for="revenues">Corporation revenues</label>
+        <textarea id="revenues" name="revenues" rows="2" maxlength="600" placeholder="Annual or quarterly revenue"></textarea>
+      </div>
+      <div class="field">
+        <label for="margins">Profit margins on products</label>
+        <textarea id="margins" name="margins" rows="2" maxlength="600" placeholder="Margin by product"></textarea>
+      </div>
+      <div class="field">
+        <label for="license">Business license status</label>
+        <input id="license" name="license" type="text" maxlength="400" autocomplete="off" placeholder="Active, pending, expired, or none">
+      </div>
+      <div class="field">
+        <label for="tax">Tax information</label>
+        <textarea id="tax" name="tax" rows="2" maxlength="600" placeholder="Entity type and filing posture — no ID numbers"></textarea>
+      </div>
+      <div class="field">
+        <label for="lawsuits">Any &amp; all lawsuits pending and past</label>
+        <textarea id="lawsuits" name="lawsuits" rows="2" maxlength="600" placeholder="Pending and past matters, or none"></textarea>
+      </div>
+      <div class="field">
+        <label for="advertising">Advertising revenue</label>
+        <input id="advertising" name="advertising" type="text" maxlength="400" autocomplete="off" placeholder="Annual ad revenue, or none">
+      </div>
+      <div class="field">
+        <label for="overhead">Overhead</label>
+        <textarea id="overhead" name="overhead" rows="2" maxlength="600" placeholder="Rent, payroll, software, and other recurring costs"></textarea>
+      </div>
+      <div class="form-actions">
+        <a id="open-email" class="btn" href="mailto:applegate5759@gmail.com?subject=Appleconsult%20Inquiry">Open Pre-Filled Email in Mail App</a>
+        <button id="copy-template" class="btn" type="button">Copy Formatted Template</button>
+      </div>
+      <p class="direct-mail"><a href="mailto:applegate5759@gmail.com">Email applegate5759@gmail.com</a></p>
+      <p id="copy-status" class="copy-status" role="status" aria-live="polite"></p>
+      <p id="length-note" class="length-note" hidden>This note is long for some mail apps. Use Copy Formatted Template and paste it into Gmail or Outlook if the draft is cut off.</p>
+      <p class="preview-label">Message preview</p>
+      <pre id="email-preview"></pre>
+    </form>
+    <p class="disclaimer">Appleconsult provides independent hobbyist business and financial consulting, not licensed legal, CPA, or fiduciary investment advice.</p>
+  </section>
+</main>
+<footer class="site-footer" id="contact">
+  <p>Independent software and business consulting by <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> (Jesse Raines).</p>
+  <p>&copy; 2027&ndash;2028 <span class="dev-name" aria-label="Applegate Industries"><span aria-hidden="true">𐒰𝔓𝔓⅂Ξ⅁Å𖹈Ξ I𝑵𝓓ߎΣ𖹈ᚱIΞΣ</span></span> &middot; Applegate Industries (Jesse Raines) &middot; <a href="mailto:applegate5759@gmail.com">applegate5759@gmail.com</a></p>
+</footer>
+<script src="js/main.js"></script>
+
+</body>
+</html>
